@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#d40838" />
+    <title>NITMUN XV · Faces of the Forum</title>
+    <link rel="stylesheet" href="edition.css" />
+    <link rel="stylesheet" href="dialogs.css" />
+    <script defer src="content.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="registration.js"></script>
+    <script defer src="conference.js"></script>
+    <script defer src="edition.js"></script>
+    <script defer src="gaze.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="topbar">
+      <a class="brand" href="#/nitmunxv" aria-label="Back to the NITMUN opening"
+        ><i aria-hidden="true">✺</i><span>NITMUN XV</span></a
+      >
+      <nav data-event aria-label="Event navigation">
+        <button data-jump="committees">Committees</button
+        ><button data-action="guides">Study guides</button>
+        <button data-action="gallery">Gallery</button
+        ><button class="nav-register magnetic" data-action="register">
+          <span class="magnet-label">Register</span>
+        </button>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <div id="event">
+        <aside class="section-rail" aria-label="Jump to an event section">
+          <button
+            type="button"
+            data-jump="event-opening"
+            aria-current="location"
+          >
+            <span>Opening</span>
+          </button>
+          <button type="button" data-jump="about-event">
+            <span>About</span>
+          </button>
+          <button type="button" data-jump="resources">
+            <span>Conference desk</span>
+          </button>
+          <button type="button" data-jump="committees">
+            <span>Committees</span>
+          </button>
+        </aside>
+        <section
+          id="event-opening"
+          class="chapter-hero"
+          data-scroll-section
+          aria-labelledby="event-title"
+        >
+          <div class="hero-pin poster">
+            <div class="poster-margin margin-left" aria-hidden="true">
+              <span>NIT Durgapur</span>
+            </div>
+            <div class="poster-field">
+              <div class="poster-waves" aria-hidden="true"></div>
+              <button
+                type="button"
+                class="cover-scroll"
+                data-jump="about-event"
+                aria-controls="about-event"
+                aria-label="Scroll below to conference information"
+              >
+                <span class="chevrons" aria-hidden="true"></span> Scroll below
+              </button>
+              <p class="poster-kicker">
+                <span>Model United Nations</span>
+                <span aria-hidden="true">·</span>
+                <span>7–8 March</span>
+              </p>
+              <h1 id="event-title">
+                <span>NITMUN <b>XV</b></span>
+              </h1>
+              <div
+                class="assembly"
+                role="group"
+                aria-label="Explore the committees and International Press"
+              ></div>
+            </div>
+            <div class="poster-margin margin-right" aria-hidden="true">
+              <span>The Literary Circle</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="event-body shell">
+          <section
+            id="about-event"
+            data-scroll-section
+            aria-label="About the conference"
+          >
+            <div class="event-dock">
+              <div class="dock-intro">
+                <h2>A forum for the formidable.</h2>
+                <button type="button" class="scroll-cue" data-jump="resources">
+                  Conference desk <span aria-hidden="true">↓</span>
+                </button>
+              </div>
+              <div>
+                <button
+                  class="primary hero-register magnetic"
+                  data-action="register"
+                >
+                  <span class="magnet-label">Register now →</span>
+                </button>
+                <button class="outline magnetic" data-jump="committees">
+                  <span class="magnet-label">Explore committees ↓</span>
+                </button>
+              </div>
+            </div>
+            <div class="about-grid">
+              <article>
+                <small>The organizers</small>
+                <h2>The Literary Circle</h2>
+                <div id="about-club"></div>
+                <button hidden class="under" data-edit="club">
+                  Edit about text
+                </button>
+              </article>
+              <article>
+                <small>The forum</small>
+                <h2>About NITMUN</h2>
+                <div id="about-forum"></div>
+                <button hidden class="under" data-edit="forum">
+                  Edit about text
+                </button>
+              </article>
+            </div>
+            <div class="archive-clock">
+              <div>
+                <small>XIV archive countdown · 7 March 2026</small>
+                <h2 id="clock-heading"></h2>
+              </div>
+              <div id="clock" role="timer" aria-label="Archive countdown"></div>
+            </div>
+          </section>
+          <section
+            class="desk"
+            id="resources"
+            data-scroll-section
+            aria-labelledby="desk-title"
+          >
+            <div class="section-heading">
+              <small>NITMUN XV</small>
+              <h2 id="desk-title">Conference desk</h2>
+            </div>
+            <div class="desk-grid">
+              <button class="art-card card-guides" data-action="guides">
+                <i class="mini-shape guides-shape" aria-hidden="true"></i
+                ><b>Study guides</b><span>Open the four committee PDFs ↗</span>
+              </button>
+              <button class="art-card card-gallery" data-action="gallery">
+                <i class="mini-shape gallery-shape" aria-hidden="true"></i
+                ><b>Photo gallery</b
+                ><span>Meet the team and see the conference ↗</span>
+              </button>
+              <button class="art-card card-register" data-action="register">
+                <i class="mini-shape register-shape" aria-hidden="true"></i
+                ><b>Register now</b
+                ><span>Apply as a delegate or press member →</span>
+              </button>
+            </div>
+            <div class="desk-extras">
+              <a
+                class="desk-feature intro-feature"
+                href="https://www.youtube.com/watch?v=9EhrOk2mWXI"
+                target="_blank"
+                rel="noopener"
+              >
+                <span class="desk-copy"
+                  ><small>New to Model UN?</small
+                  ><strong
+                    >Watch the introduction
+                    <span aria-hidden="true">↗</span></strong
+                  ></span
+                >
+                <span class="desk-symbol play-symbol" aria-hidden="true"></span>
+              </a>
+              <button
+                type="button"
+                class="desk-feature assistant-feature"
+                data-action="assistant"
+              >
+                <span class="desk-copy"
+                  ><small>Choosing a committee?</small
+                  ><strong
+                    >Ask the committee assistant
+                    <span aria-hidden="true">→</span></strong
+                  ></span
+                >
+                <span class="desk-symbol chat-symbol" aria-hidden="true"></span>
+              </button>
+            </div>
+          </section>
+          <section
+            id="committees"
+            data-scroll-section
+            aria-labelledby="committees-title"
+          >
+            <div class="section-heading">
+              <small>Committees &amp; press</small>
+              <h2 id="committees-title" tabindex="-1">Find your committee</h2>
+              <p>
+                Choose a committee or International Press to read its brief,
+                open the study guide or register.
+              </p>
+            </div>
+            <div id="committee-list"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="site-foot shell">
+      <a data-event href="#/nitmunxv">↑ Back to opening</a
+      ><button class="under" data-action="preview">Preview session</button>
+    </footer>
+    <template id="hero-delegate">
+      <a class="hero-delegate">
+        <span class="hero-ink" aria-hidden="true">
+          <img class="speaker-still" alt="" loading="lazy" decoding="async" />
+          <img class="speaker-floor" alt="" decoding="async" />
+        </span>
+        <span class="delegate-badge"></span>
+      </a>
+    </template>
+    <template id="press-strip">
+      <span class="press-strip" aria-hidden="true">
+        <img class="press-first" alt="" loading="lazy" decoding="async" />
+        <img class="press-second" alt="" decoding="async" />
+        <span class="press-crop"></span>
+      </span>
+    </template>
+    <template id="committee-portrait">
+      <span class="committee-portrait" aria-hidden="true">
+        <span class="plate-crest"></span>
+        <span class="speaker">
+          <img class="speaker-still" alt="" loading="lazy" decoding="async" />
+          <img class="speaker-floor" alt="" decoding="async" />
+          <img class="speaker-rest" alt="" decoding="async" />
+        </span>
+      </span>
+    </template>
+    <!-- All dialogs share focus management, dismissal and themed transitions. -->
+    <dialog id="panel" aria-labelledby="panel-title">
+      <div class="dialog-head">
+        <span class="eyebrow"
+          ><i class="stamp-chip"></i> <span id="panel-context"></span></span
+        ><button type="button" data-dismiss aria-label="Close">×</button>
+      </div>
+      <div class="dialog-content">
+        <button id="back" type="button" class="text" hidden>← Back</button>
+        <h2 id="panel-title" tabindex="-1"></h2>
+        <div id="panel-body"></div>
+      </div>
+    </dialog>
+
+    <!-- Registration blocks. Fields, choice labels and copy are editable here. -->
+    <template id="institute"
+      ><div class="choice-grid">
+        <button data-choice="inhouse">
+          <i>◈</i><strong>Yes</strong><small>NIT Durgapur</small></button
+        ><button data-choice="outhouse">
+          <i>◇</i><strong>No</strong><small>Other institute</small>
+        </button>
+      </div>
+      <p class="hint">
+        Try this registration with sample details. Entries stay in this browser
+        tab.
+      </p>
+    </template>
+    <template id="signin"
+      ><p>
+        Sign up with your institute email. If you already have a Literary Circle
+        account, use your login credentials.
+      </p>
+      <div class="choice-grid">
+        <button data-auth="login">
+          <strong>Log In</strong
+          ><small>Existing user ID and password</small></button
+        ><button data-auth="google">
+          <strong>Sign Up</strong><small>Institute Google account</small>
+        </button>
+      </div></template
+    >
+    <template id="credentials"
+      ><form class="stack">
+        <label
+          >User ID<input
+            name="userId"
+            required
+            autocomplete="off"
+            autocapitalize="characters"
+            placeholder="Enter your user ID" /></label
+        ><label
+          >Password<input
+            name="password"
+            type="password"
+            required
+            autocomplete="off"
+            placeholder="Demo password"
+        /></label>
+        <p class="hint">
+          Try the sample ID <b>25CS101</b> with password <b>forum</b>.
+        </p>
+        <p role="alert" class="error" hidden></p>
+        <button class="primary">Log In →</button>
+      </form></template
+    >
+    <template id="roles"
+      ><div class="choice-grid">
+        <button data-role="Delegate">
+          <i>◎</i><strong>Delegate</strong
+          ><small>Represent a portfolio</small></button
+        ><button data-role="International Press">
+          <i>✳</i><strong>International Press</strong
+          ><small>Report from the chamber</small>
+        </button>
+      </div></template
+    >
+    <template id="application">
+      <form class="application">
+        <p id="welcome"></p>
+        <div class="fields">
+          <label data-visitor
+            >Full name<input name="fullName" required autocomplete="name"
+          /></label>
+          <label data-visitor
+            >Roll number / ID<input
+              name="rollNumber"
+              required
+              placeholder="e.g. 24CS101"
+          /></label>
+          <label
+            >Phone number<input
+              type="tel"
+              name="phone"
+              required
+              pattern="[0-9]{10}"
+              minlength="10"
+              maxlength="10"
+              inputmode="numeric"
+              placeholder="10-digit WhatsApp number"
+          /></label>
+          <label data-visitor
+            >Email address<input
+              type="email"
+              name="email"
+              required
+              autocomplete="email"
+          /></label>
+          <label data-visitor
+            >College / Institute<input
+              name="college"
+              required
+              autocomplete="organization"
+          /></label>
+          <label data-visitor
+            >Year of study<select name="yearOfStudy" required>
+              <option value="">Select your year</option>
+            </select></label
+          >
+        </div>
+        <h3>Committee preferences</h3>
+        <div class="preferences"></div>
+        <p role="alert" class="error" hidden></p>
+        <button class="primary magnetic">
+          <span class="magnet-label">Complete registration ↗</span>
+        </button>
+      </form>
+    </template>
+    <template id="preference"
+      ><fieldset class="preference">
+        <legend></legend>
+        <label
+          >Committee<select required>
+            <option value="">Select committee</option>
+          </select></label
+        >
+        <div class="portfolios"></div></fieldset
+    ></template>
+    <template id="success"
+      ><div class="seal" aria-hidden="true">✓</div>
+      <p>Your registration is complete. See you at the assembly.</p>
+      <button class="primary" data-dismiss>Done</button></template
+    >
+    <template id="already"
+      ><p id="already-copy"></p>
+      <button class="primary" data-dismiss>Done</button></template
+    >
+  </body>
+</html>

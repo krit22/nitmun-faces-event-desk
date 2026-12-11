@@ -1,0 +1,428 @@
+/* The delegate desk uses the same clipped corners, rules and two-ink stock as the chapters. */
+#panel {
+  width: min(720px, 94vw);
+  max-height: 88dvh;
+  margin: auto;
+  border: 1px solid var(--red);
+  border-radius: 20px 3px;
+  padding: 0;
+  background: var(--paper);
+  color: var(--red);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#panel.wide {
+  width: min(960px, 94vw);
+}
+#panel::backdrop {
+  background: #251317ba;
+  backdrop-filter: blur(3px);
+}
+#panel[open] {
+  animation: panel-in 0.34s cubic-bezier(0.16, 0.8, 0.22, 1);
+}
+@keyframes panel-in {
+  from {
+    opacity: 0.2;
+    transform: translateY(20px);
+    clip-path: inset(0 0 18%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0);
+  }
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--red);
+  color: var(--paper);
+  padding: 9px 22px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.dialog-head .eyebrow {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.09em;
+}
+.dialog-head button {
+  color: inherit;
+  font-size: 25px;
+  min-width: 36px;
+  min-height: 36px;
+}
+.dialog-content {
+  padding: clamp(19px, 3vw, 44px);
+}
+.dialog-content h2,
+.dialog-content h3,
+.choice-grid strong,
+.row-btn strong,
+.seal,
+.contacts dt {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1.02;
+}
+.dialog-content h2 {
+  font-size: clamp(32px, 4vw, 64px);
+  margin: 8px 0 22px;
+  letter-spacing: -0.03em;
+}
+.dialog-content h2:focus {
+  outline: none;
+}
+.dialog-content h3 {
+  font-size: 26px;
+  margin: 23px 0 14px;
+}
+.dialog-content p {
+  margin-block: 8px;
+}
+.dialog-content .hint,
+.row-btn small {
+  font-size: 13px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.choice-grid,
+.fields,
+.portfolios,
+.contacts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.choice-grid {
+  margin: 15px 0;
+}
+.choice-grid button,
+.row-btn {
+  width: 100%;
+  display: grid;
+  gap: 9px;
+  padding: 18px 15px;
+  border: 1px solid var(--red);
+  text-align: left;
+  border-radius: 14px 3px;
+  transition: background 0.2s, color 0.2s;
+}
+.choice-grid button:is(:hover, :focus-visible),
+.row-btn:is(:hover, :focus-visible) {
+  color: var(--paper);
+  background: var(--red);
+}
+.choice-grid i {
+  font: normal 33px/1 Georgia, serif;
+  justify-self: start;
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.choice-grid button:is(:hover, :focus-visible) i {
+  transform: rotate(-9deg) scale(1.12);
+}
+.choice-grid button:active,
+.dialog-content .primary:active {
+  transform: translateY(1px);
+}
+.choice-grid strong,
+.row-btn strong {
+  font-size: 22px;
+}
+.row-btn {
+  margin-block: 10px;
+}
+.row-btn[data-guide] {
+  position: relative;
+  overflow: hidden;
+  padding-right: 38px;
+}
+.row-btn[data-guide]::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 19px;
+  height: 19px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+  transform-origin: top right;
+  transition: transform 0.24s ease;
+}
+.row-btn[data-guide]:is(:hover, :focus-visible)::after {
+  transform: scale(1.3);
+}
+.stack,
+.preferences,
+.application label,
+.stack label,
+.dialog-content > label {
+  display: grid;
+  gap: 8px;
+}
+.stack {
+  gap: 14px;
+}
+.dialog-content label {
+  font-size: 14px;
+  font-weight: 700;
+}
+.dialog-content input,
+.dialog-content select,
+.dialog-content textarea {
+  min-width: 0;
+  width: 100%;
+  background: #fff9ee;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-bottom: 2px solid var(--red);
+  border-radius: 0;
+  min-height: 44px;
+  padding: 9px 10px;
+  transition: background 0.15s ease, box-shadow 0.18s ease;
+}
+.dialog-content :is(input, select, textarea):focus {
+  background: #fffdf7;
+  box-shadow: inset 3px 0 0 var(--red);
+}
+.dialog-content textarea {
+  height: 180px;
+}
+.primary,
+.outline {
+  display: inline-block;
+  border: 1px solid var(--red);
+  text-align: center;
+  padding: 11px 17px;
+  min-height: 44px;
+  font: 400 18px var(--display);
+  text-transform: uppercase;
+}
+.primary {
+  background: var(--red);
+  color: var(--paper);
+}
+.dialog-content .primary {
+  margin-top: 15px;
+}
+.primary:hover {
+  background: var(--deep);
+}
+.error {
+  padding: 9px 12px;
+  border-left: 3px solid;
+  font-weight: 650;
+}
+.preference {
+  min-width: 0;
+  border: 1px solid var(--line);
+  padding: 14px;
+  border-radius: 12px 2px;
+  transition: border-color 0.18s, background 0.18s;
+}
+.preference:focus-within {
+  border-color: var(--red);
+  background: #fff8ec;
+}
+.preference legend {
+  padding: 0 5px;
+  font: 400 17px var(--display);
+  text-transform: uppercase;
+}
+.portfolios {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 12px;
+}
+.portfolios:empty {
+  margin: 0;
+}
+.seal {
+  background: var(--red);
+  color: var(--paper);
+  font-size: 34px;
+  width: 54px;
+  line-height: 54px;
+  text-align: center;
+  rotate: -6deg;
+  animation: seal-print 0.42s cubic-bezier(0.16, 0.8, 0.22, 1) both;
+}
+@keyframes seal-print {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) rotate(-9deg) scale(1.22);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(1px) scale(0.96);
+  }
+  to {
+    transform: none;
+  }
+}
+.dialog-content img {
+  max-width: 100%;
+}
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+.photo-grid button {
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+.photo-grid button::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #fff8ebcc;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.22s;
+}
+.photo-grid button:is(:hover, :focus-visible)::after {
+  opacity: 1;
+}
+.photo-label {
+  position: absolute;
+  z-index: 1;
+  left: 12px;
+  bottom: 12px;
+  max-width: calc(100% - 24px);
+  padding: 4px 7px;
+  background: var(--deep);
+  color: var(--paper);
+  font-size: 12px;
+  font-weight: 650;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s, translate 0.24s ease-out;
+}
+.photo-grid button:is(:hover, :focus-visible) .photo-label {
+  opacity: 1;
+}
+.photo-grid button:is(:hover, :focus-visible) img {
+  transform: scale(1.05);
+}
+.photo-grid img {
+  transition: transform 0.34s ease-out;
+  width: 100%;
+  aspect-ratio: 1.4;
+  object-fit: cover;
+}
+.pdf {
+  width: 100%;
+  height: 58vh;
+  border: 0;
+  margin-bottom: 10px;
+}
+.chat-log {
+  max-height: 42vh;
+  overflow: auto;
+  display: grid;
+  gap: 9px;
+}
+.chat-log p {
+  justify-self: start;
+  max-width: 90%;
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  margin: 0;
+  background: #fff8ec;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.chat-log .answer {
+  justify-self: end;
+  background: var(--red);
+  color: var(--paper);
+}
+.chat-form,
+.toolbar,
+.tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.chat-form input {
+  flex: 1;
+  min-width: 130px;
+}
+.chat-form .primary {
+  margin: 0;
+}
+.tabs button {
+  padding: 8px 12px;
+  border: 1px solid var(--red);
+}
+.tabs [aria-pressed='true'] {
+  background: var(--red);
+  color: var(--paper);
+}
+.contacts {
+  margin: 20px 0;
+}
+.contacts div {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+  overflow-wrap: anywhere;
+}
+.contacts dd {
+  color: var(--ink);
+}
+.dialog-content .text {
+  padding: 8px 0;
+}
+.gallery-expanded {
+  margin: auto;
+  animation: develop-print 0.38s ease-out;
+}
+@keyframes develop-print {
+  from {
+    opacity: 0.6;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (max-width: 650px) {
+  .portfolios {
+    grid-template-columns: 1fr;
+  }
+  .dialog-content {
+    padding: 18px;
+  }
+  .fields,
+  .choice-grid {
+    gap: 9px;
+  }
+  .choice-grid button {
+    padding: 12px;
+  }
+  .choice-grid strong {
+    font-size: 18px;
+  }
+}
+@media (max-width: 430px) {
+  .fields,
+  .contacts {
+    grid-template-columns: 1fr;
+  }
+  .photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
